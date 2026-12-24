@@ -94,9 +94,9 @@ section{padding:clamp(80px,9.5vw,160px) var(--m)}
 .natural p{margin-top:1.8em;font-size:clamp(17px,1.35vw,21px);max-width:27em}
 .natural .d{position:absolute;height:var(--cono);width:auto;aspect-ratio:623/1199;right:13vw;top:50%;translate:0 -50%;rotate:9deg}
 /* the ball drifts through the colour of each flavor, four seconds apiece; it waits on fresa until the cone is on screen */
-.bola{fill:#E8B4AC}.gira .bola{animation:sabores 48s linear 2s infinite}
+.bola{--fresa:#F4CDD1;fill:var(--fresa)}.gira .bola{animation:sabores 48s linear infinite}
 @keyframes sabores{
-  0.00%,4.58%{fill:#E8B4AC} /* fresa */
+  0.00%,4.58%{fill:var(--fresa)} /* fresa */
   8.33%,12.92%{fill:#F3E4B6} /* vainilla */
   16.67%,21.25%{fill:#92694F} /* cacao */
   25.00%,29.58%{fill:#E0E3C0} /* limón */
@@ -108,7 +108,7 @@ section{padding:clamp(80px,9.5vw,160px) var(--m)}
   75.00%,79.58%{fill:#D5B386} /* cacahuate */
   83.33%,87.92%{fill:#F0E0A6} /* plátano */
   91.67%,96.25%{fill:#E3C692} /* chongos */
-  100%{fill:#E8B4AC}
+  100%{fill:var(--fresa)}
 }
 .natural div{position:relative;z-index:1;width:56%}
 
