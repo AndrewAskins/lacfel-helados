@@ -93,8 +93,8 @@ section{padding:clamp(80px,9.5vw,160px) var(--m)}
 .natural h2{font-size:clamp(31px,4.7vw,76px);letter-spacing:.07em;line-height:1.2;max-width:11.4em}
 .natural p{margin-top:1.8em;font-size:clamp(17px,1.35vw,21px);max-width:27em}
 .natural .d{position:absolute;height:var(--cono);width:auto;aspect-ratio:623/1199;right:13vw;top:50%;translate:0 -50%;rotate:9deg}
-/* the ball drifts through the colour of each flavor, four seconds apiece */
-.bola{fill:#E8B4AC;animation:sabores 48s linear infinite}
+/* the ball drifts through the colour of each flavor, four seconds apiece; it waits on fresa until the cone is on screen */
+.bola{fill:#E8B4AC}.gira .bola{animation:sabores 48s linear 2s infinite}
 @keyframes sabores{
   0.00%,4.58%{fill:#E8B4AC} /* fresa */
   8.33%,12.92%{fill:#F3E4B6} /* vainilla */
@@ -287,6 +287,8 @@ footer span{display:block;font-size:13px;letter-spacing:.2em;margin:.7em -.2em 0
     // on a phone, a tap plays it for a moment
     e.addEventListener('pointerup',v=>{if(v.pointerType!=='mouse'){clearTimeout(rest);light(e.dataset.s,true);rest=setTimeout(()=>light(e.dataset.s,false),1800)}});
   });
+  // the cone starts over from fresa each time it comes back on screen
+  new IntersectionObserver(e=>{const v=e[e.length-1];if(!v.isIntersecting)v.target.classList.remove('gira');else if(v.intersectionRatio>=.5)v.target.classList.add('gira')},{threshold:[0,.5]}).observe(document.querySelector('.natural .d'));
   // the cyclist: the shop's own drawing, with the spokes, cranks and trouser legs drawn again on every frame so he can pedal
   const pista=document.querySelector('.pista'),bici=pista.querySelector('svg'),pon=(k,d)=>bici.querySelector('.'+k).setAttribute('d',d);
   const f=(...n)=>n.map(v=>v.toFixed(1)).join(' '),eje=[880,839],giro=[880,858];
