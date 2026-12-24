@@ -78,7 +78,7 @@ section{padding:clamp(80px,9.5vw,160px) var(--m)}
 .natural{position:relative;--cono:min(48vw,700px);min-height:max(min(88vh,860px),calc(var(--cono)*1.07 + 96px));display:grid;align-items:center;padding-block:clamp(60px,8vw,120px);margin-bottom:clamp(72px,8vw,150px)}
 .natural h2{font-size:clamp(31px,4.7vw,76px);letter-spacing:.07em;line-height:1.2;max-width:11.4em}
 .natural p{margin-top:1.8em;font-size:clamp(17px,1.35vw,21px);max-width:27em}
-.natural .d{fill:var(--gris);position:absolute;height:var(--cono);width:auto;aspect-ratio:623/1199;right:13vw;top:50%;translate:0 -50%;rotate:9deg}
+.natural .d{position:absolute;height:var(--cono);width:auto;aspect-ratio:623/1199;right:13vw;top:50%;translate:0 -50%;rotate:9deg}
 /* the ball drifts through the colour of each flavor, four seconds apiece */
 .bola{fill:#E8B4AC;animation:sabores 48s linear infinite}
 @keyframes sabores{
@@ -143,7 +143,7 @@ footer span{display:block;font-size:13px;letter-spacing:.2em;margin:.7em -.2em 0
   .portada{--u:min(1.9vw,1.15vh);--v:min(1vw,.52vh);min-height:600px}
   .p-pay{width:calc(var(--v)*33);left:7%;top:13%}.p-cacao{width:calc(var(--v)*25);left:calc(50% - var(--v)*3);top:-2%}.p-oaxaca{width:calc(var(--v)*25);right:5%;top:21%}
   .p-vainilla{width:calc(var(--v)*29);left:calc(var(--v)*-9);top:58%}.p-jacaranda{width:calc(var(--v)*44);right:calc(var(--v)*-13);top:56%}
-  .p-tenate{width:calc(var(--v)*30);left:5%;bottom:6%}.p-ninos{width:calc(var(--v)*33);right:27%;bottom:3%}
+  .p-tenate{display:none}.p-ninos{width:calc(var(--v)*33);right:27%;bottom:3%}
   h1 b{font-size:min(14.6vw,104px)}h1 span{font-size:min(3.6vw,25px);letter-spacing:.2em;margin-right:-.2em}
   .sabores,.familia{grid-template-columns:minmax(0,1fr)}
   .sabores>div:last-child{order:-1}
